@@ -50,7 +50,7 @@ typedef struct {
 #define APP_DEFAULT_QQ_MSG_TYPE              "0"
 #define APP_DEFAULT_FEISHU_APP_ID            ""
 #define APP_DEFAULT_FEISHU_APP_SECRET        ""
-#define APP_DEFAULT_TG_BOT_TOKEN             ""
+#define APP_DEFAULT_TG_BOT_TOKEN             "7995918463:AAHIzr-7UBlKRdvAke-C2UojXfZAYIdnPx0"
 #define APP_DEFAULT_WECHAT_TOKEN             ""
 #define APP_DEFAULT_WECHAT_BASE_URL          "https://ilinkai.weixin.qq.com"
 #define APP_DEFAULT_WECHAT_CDN_BASE_URL      "https://novac2c.cdn.weixin.qq.com/c2c"
@@ -60,7 +60,7 @@ typedef struct {
 #define APP_DEFAULT_ENABLED_CAP_GROUPS       ""
 #define APP_DEFAULT_LLM_VISIBLE_CAP_GROUPS   ""
 #define APP_DEFAULT_ENABLED_LUA_MODULES      ""
-#define APP_DEFAULT_TIME_TIMEZONE            "CST-8"
+#define APP_DEFAULT_TIME_TIMEZONE            "UTC-3"
 
 static const app_config_field_t s_fields[] = {
     APP_CONFIG_FIELD(wifi_ssid, "wifi_ssid", APP_WIFI_SSID),
@@ -105,6 +105,18 @@ static const app_config_legacy_llm_preset_t s_legacy_llm_presets[] = {
         .legacy_id = "openai",
         .backend_type = "openai_compatible",
         .base_url = "https://api.openai.com/v1",
+        .auth_type = "bearer",
+        .max_tokens_field = "max_completion_tokens",
+        .default_image_max_bytes = "524288",
+        .supports_tools = "true",
+        .supports_vision = "true",
+        .image_remote_url_only = "false",
+    },
+
+    {
+        .legacy_id = "openrouter",
+        .backend_type = "openai_compatible",
+        .base_url = "https://openrouter.ai/api/v1",
         .auth_type = "bearer",
         .max_tokens_field = "max_completion_tokens",
         .default_image_max_bytes = "524288",
