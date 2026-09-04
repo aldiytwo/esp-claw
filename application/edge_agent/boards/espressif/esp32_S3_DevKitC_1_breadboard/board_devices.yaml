@@ -65,11 +65,11 @@ devices:
       swap_xy: true
       invert_color: true
       x_max: 320
-      y_max: 240
+      y_max: 170
       # esp_lcd_panel_io_spi_config_t fields
       io_spi_config:
         cs_gpio_num: 10
-        dc_gpio_num: 13
+        dc_gpio_num: 11
         spi_mode: 0
         pclk_hz: 40000000
 
