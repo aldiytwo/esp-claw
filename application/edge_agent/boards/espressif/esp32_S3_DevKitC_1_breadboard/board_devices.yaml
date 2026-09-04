@@ -68,13 +68,13 @@ devices:
       y_max: 240
       # esp_lcd_panel_io_spi_config_t fields
       io_spi_config:
-        cs_gpio_num: 15
-        dc_gpio_num: 7
+        cs_gpio_num: 10
+        dc_gpio_num: 13
         spi_mode: 0
         pclk_hz: 40000000
 
       lcd_panel_config:
-        reset_gpio_num: 6
+        reset_gpio_num: 1
         data_endian: LCD_RGB_DATA_ENDIAN_BIG
         vendor_config: NULL
     peripherals:
