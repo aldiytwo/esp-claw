@@ -19,6 +19,7 @@
 #include "gen_board_device_custom.h"
 #include "uac_codec.h"
 #include "esp_lcd_panel_st7789.h"
+#include "esp_lcd_panel_ops.h"
 
 
 static const char *TAG = "setup_device";
@@ -577,6 +578,11 @@ esp_err_t lcd_panel_factory_entry_t(esp_lcd_panel_io_handle_t io, const esp_lcd_
     int ret = esp_lcd_new_panel_st7789(io, &panel_dev_cfg, ret_panel);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "New st7789 panel failed");
+        return ret;
+    }
+    ret = esp_lcd_panel_set_gap(*ret_panel, 0, 35);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Set st7789 panel gap failed");
         return ret;
     }
     return ESP_OK;
